@@ -1,0 +1,56 @@
+{
+  "name": "@sculptr/detect",
+  "version": "2.4.1",
+  "description": "Detect I Wanna concepts, such as saves, loads and players, in a game's code, for sculptr mods.",
+  "keywords": [
+    "fangame",
+    "gamemaker",
+    "i-wanna",
+    "mod",
+    "sculptr"
+  ],
+  "homepage": "https://github.com/QuentinJanuel/sculptr-detect#readme",
+  "bugs": "https://github.com/QuentinJanuel/sculptr-detect/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QuentinJanuel/sculptr-detect.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "prepublishOnly": "npm run check && npm run build",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "check": "oxfmt --check && oxlint && tsc --noEmit && npm test",
+    "fix": "oxfmt && oxlint --fix"
+  },
+  "devDependencies": {
+    "@sculptr/sdk": "^2.16.0",
+    "@types/node": "^24.13.4",
+    "oxfmt": "^0.68.0",
+    "oxlint": "^1.83.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  },
+  "peerDependencies": {
+    "@sculptr/sdk": "^2.0.0"
+  }
+}
