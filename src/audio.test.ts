@@ -183,3 +183,18 @@ test("a short sound effects name is not taken for a master volume", () => {
     sfx: unit("global.se_volume"),
   });
 });
+
+test("GMS 1.4's audio_set_master_gain takes the listener first", () => {
+  // I wanna follow it: a 0..1 `masterVolume`, set at start and applied to listener 0
+  const found = findAudioModel(
+    game(
+      [set(global("masterVolume"), num(1))],
+      [run(call("audio_set_master_gain", num(0), global("masterVolume")))],
+    ),
+  );
+  assert.deepEqual(found, {
+    kind: "master",
+    bgm: unit("global.masterVolume"),
+    sfx: unit("global.masterVolume"),
+  });
+});

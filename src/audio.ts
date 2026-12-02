@@ -12,6 +12,8 @@ export interface AudioModel {
 /** Calls that set a volume, and which argument is it. `unit`: that argument is 0..1. */
 const AUDIO_CALLS: Record<string, { arg: number; unit: boolean }> = {
   audio_master_gain: { arg: 0, unit: true },
+  // GMS 1.4's name for it, which takes the listener first
+  audio_set_master_gain: { arg: 1, unit: true },
   audio_sound_gain: { arg: 1, unit: true },
   audio_emitter_gain: { arg: 1, unit: true },
   audio_group_set_gain: { arg: 1, unit: true },
