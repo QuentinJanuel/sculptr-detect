@@ -1,3 +1,4 @@
+export { findAudioModel, type AudioModel } from "./audio";
 export {
   findPlayerObjects,
   type PlayerCandidate,
